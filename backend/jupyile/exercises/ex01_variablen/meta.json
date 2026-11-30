@@ -1,0 +1,7 @@
+{
+  "id": "ex01_variablen",
+  "title": "Zahl und Text verbinden",
+  "skills": ["variables"],
+  "entry": "text_bauen",
+  "demo_args": [4, "Bus"]
+}

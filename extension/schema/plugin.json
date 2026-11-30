@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "JupyILE",
+  "description": "JupyILE: Prüfen-Button, Hinweise und Visualisierung für Python-Anfänger.",
+  "jupyter.lab.toolbars": {
+    "Cell": [
+      {
+        "name": "jupyile-check",
+        "command": "jupyile:check",
+        "rank": 5
+      }
+    ],
+    "Notebook": [
+      {
+        "name": "jupyile-check",
+        "command": "jupyile:check",
+        "args": { "toolbar": "notebook" },
+        "label": "Prüfen",
+        "rank": 35
+      }
+    ]
+  },
+  "jupyter.lab.shortcuts": [
+    {
+      "command": "jupyile:check",
+      "keys": ["Accel Shift Enter"],
+      "selector": ".jp-Notebook"
+    }
+  ],
+  "properties": {},
+  "additionalProperties": false,
+  "type": "object"
+}

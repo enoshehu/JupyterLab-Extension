@@ -1,0 +1,820 @@
+/*
+  JupyILE styles. Every class starts with "jp-JupyILE-".
+  Layout and states follow Sinem's Canva mockup (design/canva-v1, pages 1-9).
+
+  Brand colours (fixed, from her legend):
+    Hint-Blau       #378ADD
+    Test bestanden  #009E73
+    Warn-Amber      #BA7517
+    Neutral-Grau    #5F5E5A
+  Neutrals (backgrounds, text, borders) use JupyterLab's --jp-* variables so
+  the UI works in the Light and the Dark theme.
+
+  Glass touch (blur + translucent background + thin border + soft shadow) is
+  used ONLY on buttons and card headers, never on code or text blocks.
+*/
+
+.jp-JupyILE-root {
+  /* brand colours */
+  --jupyile-blue: #378add;
+  --jupyile-green: #009e73;
+  --jupyile-amber: #ba7517;
+  --jupyile-grey: #5f5e5a;
+  --jupyile-red: #e05252;
+  --jupyile-yellow-glow: rgb(245 197 24 / 55%);
+
+  /* text variants with enough contrast (>= 4.5:1) on the light theme */
+  --jupyile-blue-text: #1f6fc5;
+  --jupyile-blue-strong: #1f6fc5; /* filled: white text has 5:1 */
+  --jupyile-grey-text: #5f5e5a;
+  --jupyile-red-text: #b42318;
+  --jupyile-ink: var(--jp-ui-font-color0); /* "thick dark border" */
+
+  /* tinted backgrounds */
+  --jupyile-green-bg: rgb(0 158 115 / 10%);
+  --jupyile-amber-bg: rgb(186 117 23 / 12%);
+  --jupyile-red-bg: rgb(224 82 82 / 11%);
+  --jupyile-blue-bg: rgb(55 138 221 / 8%); /* "very light blue" panels */
+  --jupyile-blue-line: rgb(55 138 221 / 24%); /* current code line */
+  --jupyile-neutral-bg: var(--jp-layout-color2);
+  --jupyile-card-bg: var(--jp-layout-color0);
+  --jupyile-locked-bg: var(--jp-layout-color2);
+
+  /* glass */
+  --jupyile-glass-bg: rgb(255 255 255 / 60%);
+  --jupyile-glass-border: rgb(127 127 127 / 30%);
+  --jupyile-glass-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 5%);
+  --jupyile-radius: 8px;
+
+  margin: 6px 0 8px;
+  padding: 0 8px 0 calc(var(--jp-cell-prompt-width, 64px) + 8px);
+  font-family: var(--jp-ui-font-family);
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Dark theme: lighter text variants, darker glass, stronger tints */
+[data-jp-theme-light='false'] .jp-JupyILE-root {
+  --jupyile-blue-text: #7ab4ee;
+  --jupyile-grey-text: #b5b4af;
+  --jupyile-red-text: #ff8f87;
+  --jupyile-glass-bg: rgb(50 50 50 / 55%);
+  --jupyile-glass-border: rgb(255 255 255 / 18%);
+  --jupyile-glass-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 8px rgb(0 0 0 / 25%);
+  --jupyile-green-bg: rgb(0 158 115 / 18%);
+  --jupyile-amber-bg: rgb(186 117 23 / 22%);
+  --jupyile-red-bg: rgb(224 82 82 / 18%);
+  --jupyile-blue-bg: rgb(55 138 221 / 13%);
+  --jupyile-blue-line: rgb(55 138 221 / 35%);
+  --jupyile-card-bg: var(--jp-layout-color1);
+}
+
+.jp-JupyILE-root [hidden] {
+  display: none !important;
+}
+
+.jp-JupyILE-root.jp-mod-stale > :not(.jp-JupyILE-staleNote) {
+  opacity: 0.55;
+}
+
+.jp-JupyILE-staleNote {
+  color: var(--jupyile-grey-text);
+  font-size: var(--jp-ui-font-size0);
+  font-style: italic;
+}
+
+.jp-JupyILE-demoStack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- icons ---------- */
+
+.jp-JupyILE-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+
+.jp-JupyILE-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jp-JupyILE-checkCircle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.jp-JupyILE-spin svg {
+  animation: jp-JupyILE-rotate 0.9s linear infinite;
+}
+
+@keyframes jp-JupyILE-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jp-JupyILE-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--jp-ui-font-color2);
+  padding: 6px 2px;
+}
+
+/* ---------- buttons (glass) ---------- */
+
+.jp-JupyILE-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  min-height: 30px;
+  border-radius: var(--jupyile-radius);
+  border: 1px solid var(--jupyile-glass-border);
+  background: var(--jupyile-glass-bg);
+  backdrop-filter: blur(8px) saturate(140%);
+  box-shadow: var(--jupyile-glass-shadow);
+  color: var(--jp-ui-font-color1);
+  font-family: inherit;
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.05s;
+}
+
+.jp-JupyILE-btn:hover:not(:disabled) {
+  border-color: var(--jupyile-blue);
+}
+
+.jp-JupyILE-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.jp-JupyILE-btn:focus-visible {
+  outline: 2px solid var(--jupyile-blue);
+  outline-offset: 2px;
+}
+
+.jp-JupyILE-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* --- Glühbirnen-Hinweis button, 3 states (design page 2) --- */
+
+/* Normal: thin grey border, outline bulb */
+.jp-JupyILE-hintBtn {
+  flex: none;
+  align-self: center;
+  font-size: var(--jp-ui-font-size2);
+  padding: 6px 16px;
+  border: 1.5px solid var(--jupyile-glass-border);
+}
+
+/* Hervorgehoben: yellow glow, yellow bulb (student_model.offer_hint) */
+.jp-JupyILE-hintBtn.jp-mod-offer {
+  border-color: var(--jupyile-ink);
+  animation: jp-JupyILE-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes jp-JupyILE-glow {
+  0%,
+  100% {
+    box-shadow:
+      var(--jupyile-glass-shadow),
+      0 0 6px 1px var(--jupyile-yellow-glow);
+  }
+
+  50% {
+    box-shadow:
+      var(--jupyile-glass-shadow),
+      0 0 16px 5px var(--jupyile-yellow-glow);
+  }
+}
+
+/* Aktiv: thick dark border (panel is open) */
+.jp-JupyILE-hintBtn.jp-mod-active {
+  border: 3px solid var(--jupyile-ink);
+  padding: 4.5px 14.5px;
+  box-shadow: var(--jupyile-glass-shadow);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-JupyILE-hintBtn.jp-mod-offer {
+    animation: none;
+    box-shadow: 0 0 10px 3px var(--jupyile-yellow-glow);
+  }
+
+  .jp-JupyILE-spin svg {
+    animation: none;
+  }
+}
+
+/* "Ablauf ansehen" on the green bar (pages 7/8) */
+.jp-JupyILE-visualBtn {
+  flex: none;
+  align-self: center;
+  border: 1.5px solid var(--jupyile-glass-border);
+}
+
+.jp-JupyILE-visualBtn.jp-mod-active {
+  border: 3px solid var(--jupyile-ink);
+  padding: 4.5px 12.5px;
+}
+
+/* "Hinweis 2 anzeigen": light grey button as in the mockup */
+.jp-JupyILE-unlockBtn {
+  width: 100%;
+  min-height: 44px;
+  background: var(--jupyile-locked-bg);
+  border: 1.5px solid var(--jupyile-glass-border);
+  color: var(--jp-ui-font-color0);
+  font-weight: 600;
+  font-size: var(--jp-ui-font-size2);
+}
+
+.jp-JupyILE-unlockBtn:hover:not(:disabled) {
+  border-color: var(--jupyile-blue);
+  color: var(--jupyile-blue-text);
+}
+
+/* Locked: Neutral-Grau text + lock icon */
+.jp-JupyILE-unlockBtn.jp-mod-locked {
+  color: var(--jupyile-grey-text);
+  border-style: dashed;
+  border-color: var(--jupyile-grey);
+}
+
+/* ---------- status box ---------- */
+
+.jp-JupyILE-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--jupyile-radius);
+  border: 1.5px solid transparent;
+  background: var(--jupyile-neutral-bg);
+  color: var(--jp-content-font-color1);
+}
+
+/* page 6/7: green bar with a thick green accent on the left */
+.jp-JupyILE-status-passed {
+  align-items: center;
+  background: var(--jupyile-green-bg);
+  border: none;
+  border-left: 6px solid var(--jupyile-green);
+  padding: 10px 14px;
+}
+
+.jp-JupyILE-status-passed .jp-JupyILE-statusTitle {
+  font-size: var(--jp-ui-font-size2);
+  font-weight: 500;
+}
+
+.jp-JupyILE-status-warn {
+  background: var(--jupyile-amber-bg);
+  border-color: var(--jupyile-amber);
+}
+
+.jp-JupyILE-status-warn .jp-JupyILE-statusIcon {
+  color: var(--jupyile-amber);
+}
+
+/* pages 3-5: light red box, red text */
+.jp-JupyILE-status-error {
+  background: var(--jupyile-red-bg);
+  border-color: var(--jupyile-red);
+}
+
+.jp-JupyILE-status-error .jp-JupyILE-statusIcon,
+.jp-JupyILE-status-error .jp-JupyILE-statusTitle {
+  color: var(--jupyile-red-text);
+}
+
+.jp-JupyILE-status-neutral {
+  border-color: var(--jupyile-grey);
+}
+
+.jp-JupyILE-statusIcon {
+  margin-top: 1px;
+}
+
+.jp-JupyILE-statusBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jp-JupyILE-statusTitle {
+  font-weight: 600;
+}
+
+.jp-JupyILE-errorType {
+  font-weight: 700;
+  font-size: var(--jp-ui-font-size2);
+  color: var(--jupyile-red-text);
+}
+
+.jp-JupyILE-traceback {
+  margin: 0;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--jp-content-font-color1);
+  background: none;
+}
+
+.jp-JupyILE-tbArrow,
+.jp-JupyILE-tbMessage {
+  color: var(--jupyile-red-text);
+}
+
+.jp-JupyILE-tbArrow {
+  font-weight: 700;
+}
+
+.jp-JupyILE-explanation,
+.jp-JupyILE-summary,
+.jp-JupyILE-passSummary {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.jp-JupyILE-passSummary {
+  color: var(--jp-ui-font-color2);
+  padding: 0 2px;
+}
+
+.jp-JupyILE-sourceLabel {
+  align-self: flex-start;
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jupyile-grey-text);
+  border: 1px solid var(--jupyile-glass-border);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+
+.jp-JupyILE-testCount {
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jp-ui-font-color2);
+}
+
+/* ---------- cards / PyTest Tutor panel ---------- */
+
+.jp-JupyILE-card {
+  border-radius: var(--jupyile-radius);
+  border: 1px solid var(--jp-border-color1);
+  background: var(--jupyile-card-bg);
+  overflow: hidden;
+}
+
+/* very light blue panel with Hint-Blau border (pages 3-5, 8) */
+.jp-JupyILE-tutor {
+  border: 1.5px solid var(--jupyile-blue);
+  background: var(--jupyile-blue-bg);
+}
+
+/* Card header: the second place where glass is allowed */
+.jp-JupyILE-cardHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--jupyile-glass-bg);
+  backdrop-filter: blur(8px) saturate(140%);
+  border-bottom: 1px solid var(--jupyile-glass-border);
+  box-shadow: var(--jupyile-glass-shadow);
+}
+
+.jp-JupyILE-cardTitle {
+  margin: 0;
+  flex: 1;
+  font-size: calc(var(--jp-ui-font-size2) * 1.1);
+  font-weight: 700;
+  color: var(--jp-ui-font-color0);
+}
+
+.jp-JupyILE-visual .jp-JupyILE-cardTitle {
+  font-weight: 500;
+}
+
+/* "Schritt 4 von 8" badge (page 8) */
+.jp-JupyILE-badge {
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: var(--jupyile-card-bg);
+  border: 1px solid var(--jupyile-glass-border);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--jp-ui-font-color0);
+}
+
+/* Hints side by side (pages 3-5) */
+.jp-JupyILE-hintGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--jupyile-cols, 3), minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 14px;
+  align-items: stretch;
+}
+
+.jp-JupyILE-hintSlot {
+  display: flex;
+  align-items: center;
+  min-height: 120px;
+}
+
+.jp-JupyILE-hint {
+  align-self: stretch;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--jupyile-radius);
+  background: var(--jupyile-card-bg);
+  border: 1px solid var(--jp-border-color2);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.jp-JupyILE-hintTitle {
+  margin: 0 0 6px;
+  font-size: var(--jp-ui-font-size2);
+  font-weight: 700;
+  color: var(--jp-ui-font-color0);
+}
+
+.jp-JupyILE-hint-solution .jp-JupyILE-hintTitle {
+  color: var(--jupyile-green);
+}
+
+.jp-JupyILE-hintText {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.jp-JupyILE-tutorFooter {
+  padding: 0 14px 12px;
+  font-size: var(--jp-ui-font-size2);
+  color: var(--jp-ui-font-color1);
+}
+
+/* Code blocks: plain, no glass */
+.jp-JupyILE-code {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--jp-cell-editor-background);
+  border: 1px solid var(--jp-cell-editor-border-color);
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: var(--jp-code-line-height);
+  color: var(--jp-content-font-color1);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.jp-JupyILE-muted {
+  color: var(--jp-ui-font-color2);
+}
+
+/* ---------- visualization card ---------- */
+
+.jp-JupyILE-pane {
+  padding: 12px 14px 14px;
+}
+
+/* Segmented toggle "Graph | Schritt für Schritt" */
+.jp-JupyILE-segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--jupyile-radius);
+  border: 1px solid var(--jupyile-glass-border);
+  background: var(--jupyile-glass-bg);
+  backdrop-filter: blur(8px);
+}
+
+.jp-JupyILE-segment {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 3px 12px;
+  min-height: 26px;
+  border-radius: 6px;
+}
+
+.jp-JupyILE-segment[aria-pressed='true'] {
+  background: var(--jupyile-blue-strong);
+  color: #fff;
+  font-weight: 600;
+}
+
+.jp-JupyILE-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.jp-JupyILE-stepLabel {
+  color: var(--jp-ui-font-color2);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-JupyILE-iconBtn {
+  padding: 5px 10px;
+}
+
+.jp-JupyILE-playBtn {
+  border: 1.5px solid var(--jupyile-ink);
+  font-weight: 600;
+}
+
+/* Flowchart */
+.jp-JupyILE-flowCanvas {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 8px;
+  border-radius: var(--jupyile-radius);
+  background: var(--jupyile-card-bg);
+  border: 1px solid var(--jp-border-color2);
+  color: var(--jp-ui-font-color2);
+}
+
+.jp-JupyILE-flowCanvas svg {
+  height: auto;
+  max-width: min(100%, 440px) !important;
+  max-height: 560px;
+}
+
+/* Calm Mermaid's default yellow subgraph and lilac nodes so the graph matches the card. */
+.jp-JupyILE-flow .cluster rect {
+  fill: transparent !important;
+  stroke: var(--jp-border-color2) !important;
+  stroke-dasharray: 4 3;
+}
+
+.jp-JupyILE-flow g.node rect,
+.jp-JupyILE-flow g.node polygon,
+.jp-JupyILE-flow g.node circle,
+.jp-JupyILE-flow g.node path {
+  fill: var(--jp-layout-color0) !important;
+}
+
+.jp-JupyILE-flow .nodeLabel,
+.jp-JupyILE-flow .cluster-label,
+.jp-JupyILE-flow .edgeLabel {
+  font-size: 13px !important;
+}
+
+/* Executed nodes: Hint-Blau outline. !important beats Mermaid's own styles. */
+.jp-JupyILE-flow g.node.jp-JupyILE-executed rect,
+.jp-JupyILE-flow g.node.jp-JupyILE-executed polygon,
+.jp-JupyILE-flow g.node.jp-JupyILE-executed circle,
+.jp-JupyILE-flow g.node.jp-JupyILE-executed ellipse,
+.jp-JupyILE-flow g.node.jp-JupyILE-executed path {
+  stroke: var(--jupyile-blue) !important;
+  stroke-width: 2px !important;
+}
+
+/* Current node while stepping: filled light blue */
+.jp-JupyILE-flow g.node.jp-JupyILE-current rect,
+.jp-JupyILE-flow g.node.jp-JupyILE-current polygon,
+.jp-JupyILE-flow g.node.jp-JupyILE-current circle,
+.jp-JupyILE-flow g.node.jp-JupyILE-current ellipse,
+.jp-JupyILE-flow g.node.jp-JupyILE-current path {
+  fill: rgb(55 138 221 / 35%) !important;
+  stroke: var(--jupyile-blue) !important;
+  stroke-width: 3.5px !important;
+}
+
+.jp-JupyILE-flow path.jp-JupyILE-taken {
+  stroke: var(--jupyile-blue) !important;
+  stroke-width: 2.5px !important;
+}
+
+/* Stepper (page 8) */
+.jp-JupyILE-stepperCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.jp-JupyILE-panel {
+  padding: 12px 14px;
+  border-radius: var(--jupyile-radius);
+  background: var(--jupyile-card-bg);
+  border: 1px solid var(--jp-border-color2);
+}
+
+.jp-JupyILE-subTitle {
+  font-weight: 600;
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color0);
+  margin-bottom: 8px;
+}
+
+.jp-JupyILE-listing {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: 1.9;
+  overflow-x: auto;
+}
+
+.jp-JupyILE-listingLine {
+  display: flex;
+  align-items: baseline;
+  padding: 0 8px 0 0;
+  border-radius: 6px;
+  white-space: pre;
+}
+
+.jp-JupyILE-listingLine.jp-mod-current {
+  background: var(--jupyile-blue-line);
+}
+
+.jp-JupyILE-lineNo {
+  width: 2.2em;
+  padding-right: 12px;
+  text-align: right;
+  color: var(--jp-ui-font-color2);
+  user-select: none;
+}
+
+.jp-JupyILE-lineText {
+  background: none;
+  color: var(--jp-content-font-color1);
+  font: inherit;
+}
+
+.jp-JupyILE-varTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--jp-border-color2);
+}
+
+.jp-JupyILE-varTable th {
+  text-align: left;
+  font-weight: 600;
+  background: var(--jp-layout-color2);
+  border-bottom: 1px solid var(--jp-border-color2);
+  padding: 6px 10px;
+}
+
+.jp-JupyILE-varTable td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--jp-border-color2);
+}
+
+.jp-JupyILE-varTable th + th,
+.jp-JupyILE-varTable td + td {
+  border-left: 1px solid var(--jp-border-color2);
+}
+
+.jp-JupyILE-varName,
+.jp-JupyILE-varValue {
+  font-family: var(--jp-code-font-family);
+}
+
+.jp-JupyILE-varTable tr.jp-mod-changed td {
+  background: var(--jupyile-amber-bg);
+}
+
+.jp-JupyILE-varTable tr.jp-mod-changed .jp-JupyILE-varValue {
+  font-weight: 700;
+}
+
+.jp-JupyILE-narration {
+  margin: 14px 2px 10px;
+  font-size: var(--jp-ui-font-size2);
+  line-height: 1.5;
+  color: var(--jp-ui-font-color0);
+}
+
+/* Zurück (left) ... Weiter (right, bold border) */
+.jp-JupyILE-stepNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jp-JupyILE-navBtn {
+  min-width: 120px;
+  min-height: 36px;
+  font-size: var(--jp-ui-font-size2);
+  border: 1.5px solid var(--jupyile-glass-border);
+}
+
+.jp-JupyILE-navBtn.jp-mod-primary {
+  border: 3px solid var(--jupyile-ink);
+  font-weight: 600;
+}
+
+.jp-JupyILE-navBtn:disabled {
+  opacity: 0.45;
+}
+
+.jp-JupyILE-stdoutBox {
+  margin-top: 12px;
+}
+
+.jp-JupyILE-stdout {
+  min-height: 1.5em;
+  margin: 0;
+}
+
+/* ---------- feedback (page 9) ---------- */
+
+.jp-JupyILE-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px;
+}
+
+.jp-JupyILE-feedbackRow,
+.jp-JupyILE-feedbackForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.jp-JupyILE-feedbackQ {
+  color: var(--jp-ui-font-color1);
+  margin-right: 6px;
+}
+
+.jp-JupyILE-thumbBtn {
+  min-width: 140px;
+  border: 1.5px solid var(--jupyile-glass-border);
+}
+
+.jp-JupyILE-thumbBtn[aria-pressed='true'] {
+  border: 3px solid var(--jupyile-ink);
+  padding: 4.5px 12.5px;
+  font-weight: 600;
+}
+
+.jp-JupyILE-feedbackThanks {
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-JupyILE-feedbackInput {
+  flex: 1;
+  min-width: 200px;
+  max-width: 480px;
+  padding: 7px 10px;
+  border-radius: var(--jupyile-radius);
+  border: 1.5px solid var(--jp-border-color1);
+  background: var(--jp-layout-color0);
+  color: var(--jp-ui-font-color1);
+  font-family: inherit;
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jp-JupyILE-feedbackInput:focus-visible {
+  outline: 2px solid var(--jupyile-blue);
+  outline-offset: 1px;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (width <= 720px) {
+  .jp-JupyILE-root {
+    padding-left: 8px;
+  }
+
+  .jp-JupyILE-stepperCols,
+  .jp-JupyILE-hintGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-JupyILE-hintSlot {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ex03_notenstufe",
+  "title": "Notenstufe mit if/elif/else",
+  "skills": ["elif_chain", "functions"],
+  "entry": "bewertung",
+  "demo_args": [80]
+}

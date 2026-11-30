@@ -1,0 +1,7 @@
+{
+  "id": "ex02_summe_schleife",
+  "title": "Summe mit einer for-Schleife",
+  "skills": ["for_loop", "functions"],
+  "entry": "summe_bis",
+  "demo_args": [4]
+}

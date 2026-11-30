@@ -1,0 +1,16 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v4.7.0
+_src_path: https://github.com/jupyterlab/extension-template
+advanced: false
+author_email: group4@uni-due.de
+author_name: Group 4 (UDE)
+has_ai_rules: false
+has_binder: false
+has_settings: false
+kind: frontend
+labextension_name: jupyile
+project_short_description: 'JupyILE: hints and visualizations for Python beginners'
+python_name: jupyile_lab
+repository: https://github.com/enoshehu/JupyterLab-Extension
+test: false
+

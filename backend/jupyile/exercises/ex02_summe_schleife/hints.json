@@ -1,0 +1,46 @@
+{
+  "tests": {
+    "test_gibt_wert_zurueck": [
+      "Überprüfe, was deine Funktion am Ende macht.",
+      "Deine Funktion gibt nichts zurück (None). print zeigt nur etwas an, return gibt den Wert zurück.",
+      "Schreibe nach der Schleife (nicht eingerückt unter for) return summe."
+    ],
+    "test_summe_0": [
+      "Überprüfe, was bei n = 0 passiert.",
+      "Bei n = 0 läuft die Schleife kein einziges Mal. Dann zählt nur dein Startwert.",
+      "Starte mit summe = 0, dann ist das Ergebnis für n = 0 automatisch richtig."
+    ],
+    "test_summe_5": [
+      "Überprüfe, welche Zahlen deine Schleife durchläuft.",
+      "range(n) zählt von 0 bis n - 1. Die Zahl n selbst fehlt dann.",
+      "Benutze range(1, n + 1), damit die Schleife 1, 2, ..., n durchläuft."
+    ],
+    "test_summe_1": [
+      "Überprüfe deine Schleife mit dem kleinsten Beispiel n = 1.",
+      "Bei n = 1 sollte die Schleife genau einmal mit der Zahl 1 laufen.",
+      "Benutze range(1, n + 1) und addiere in jedem Durchlauf i zur Summe."
+    ],
+    "test_summe_10": [
+      "Überprüfe, ob deine Summe in jedem Durchlauf wächst.",
+      "Die Summe muss in jedem Durchlauf um die aktuelle Zahl größer werden.",
+      "Schreibe in der Schleife summe = summe + i (oder summe += i)."
+    ],
+    "test_benutzt_for_schleife": [
+      "Überprüfe, wie du die Summe berechnest.",
+      "Die Aufgabe übt for-Schleifen – die Rechnung soll mit for passieren.",
+      "Benutze for i in range(1, n + 1): und addiere i in jedem Durchlauf."
+    ]
+  },
+  "errors": {
+    "UnboundLocalError": [
+      "Überprüfe die Variable für deine Summe.",
+      "Du benutzt die Summe in der Schleife, bevor sie einen Startwert hat.",
+      "Schreibe vor der Schleife summe = 0."
+    ]
+  },
+  "default": [
+    "Überprüfe deine Funktion summe_bis.",
+    "Rechne summe_bis(3) auf Papier nach: 1 + 2 + 3 = 6. Macht dein Code dasselbe?",
+    "Startwert 0, Schleife über range(1, n + 1), in jedem Durchlauf i addieren, am Ende return."
+  ]
+}
