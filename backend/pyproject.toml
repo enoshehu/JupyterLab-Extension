@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jupyile"
+version = "0.2.0"
+description = "JupyILE kernel-side backend: checks beginner exercises, hints, PFA student model, trace + flowchart"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pytest"]
+
+[tool.setuptools]
+packages = ["jupyile"]
+
+[tool.setuptools.package-data]
+# Exercises ship inside the package so `pip install` (not only -e) finds them.
+jupyile = ["exercises/*/*.py", "exercises/*/*.json", "exercises/*/*.md"]
+
+[tool.pytest.ini_options]
+# Only the backend tests. The exercises' test_ex.py files import a `student`
+# module that only exists in the temp dir created by test_runner.
+testpaths = ["tests"]

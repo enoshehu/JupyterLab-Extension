@@ -1,0 +1,35 @@
+{
+  "tests": {
+    "test_gibt_wert_zurueck": [
+      "Überprüfe, was deine Funktion am Ende macht.",
+      "Deine Funktion gibt nichts zurück (None). print zeigt nur etwas an, return gibt den Wert zurück.",
+      "Schreibe in jeden Zweig return \"...\" statt print(\"...\")."
+    ],
+    "test_sehr_gut_grenze": [
+      "Überprüfe die Grenze bei 90 Punkten.",
+      "Genau 90 Punkte sind schon \"sehr gut\". > und >= machen hier den Unterschied.",
+      "Benutze if punkte >= 90: als erste Bedingung."
+    ],
+    "test_gut_grenzen": [
+      "Überprüfe die Grenzen bei 75 und 89 Punkten.",
+      "Python prüft if/elif von oben nach unten und nimmt den ersten passenden Zweig. Steht die Prüfung auf 90 ganz oben?",
+      "Reihenfolge: zuerst >= 90, dann elif punkte >= 75, dann elif punkte >= 50, sonst else."
+    ],
+    "test_bestanden_grenzen": [
+      "Überprüfe die Grenzen bei 50 und 74 Punkten.",
+      "Genau 50 Punkte sind \"bestanden\". Prüfe >= statt >.",
+      "Benutze elif punkte >= 50: return \"bestanden\"."
+    ],
+    "test_nicht_bestanden": [
+      "Überprüfe, was bei wenigen Punkten passiert.",
+      "Alles unter 50 gehört in den letzten Zweig.",
+      "Schreibe am Ende else: return \"nicht bestanden\"."
+    ]
+  },
+  "errors": {},
+  "default": [
+    "Überprüfe deine Funktion bewertung.",
+    "Teste deine Funktion selbst mit 90, 89, 75, 74, 50 und 49.",
+    "Eine if/elif/else-Kette von der höchsten Grenze (90) zur niedrigsten (50)."
+  ]
+}

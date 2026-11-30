@@ -1,0 +1,31 @@
+{
+  "tests": {
+    "test_gibt_wert_zurueck": [
+      "Überprüfe, was deine Funktion am Ende macht.",
+      "Deine Funktion gibt nichts zurück (None). print zeigt nur etwas an, return gibt den Wert zurück.",
+      "Schreibe am Ende der Funktion return satz statt print(satz)."
+    ],
+    "test_text_4_bus": [
+      "Überprüfe, wie dein Text genau aussieht.",
+      "Vergleiche deinen Text Zeichen für Zeichen mit \"4 Bus\" – auch das Leerzeichen zählt.",
+      "Probier str(a) + \" \" + b oder einen f-String: f\"{a} {b}\" – das Leerzeichen gehört dazu."
+    ],
+    "test_text_andere_werte": [
+      "Überprüfe, ob deine Funktion auch mit anderen Werten funktioniert.",
+      "Benutze in der Funktion die Parameter a und b, keine festen Werte wie 4 oder \"Bus\".",
+      "Baue den Text nur aus a und b: str(a) + \" \" + b."
+    ]
+  },
+  "errors": {
+    "TypeError": [
+      "Überprüfe, welche Datentypen du mit + verbindest.",
+      "a ist eine Zahl (int), b ist ein Text (str). Python kann eine Zahl (int) nicht mit + verbinden. Du musst beide zum selben Typ machen.",
+      "Probier str(a) + \" \" + b oder einen f-String: f\"{a} {b}\"."
+    ]
+  },
+  "default": [
+    "Überprüfe deine Funktion text_bauen.",
+    "Vergleiche dein Ergebnis mit dem Beispiel \"4 Bus\".",
+    "Der Text entsteht aus str(a), einem Leerzeichen und b."
+  ]
+}
