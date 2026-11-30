@@ -9,6 +9,27 @@
 import ast  # Python-Modul für die Codeanalyse
 
 
+
+BLOCK_KEYWORDS = ("if ", "elif ", "else", "for ", "while ", "def ", "class ", "try", "except", "finally", "with ")
+
+
+def _normalise_message(msg, code, lineno):
+    """Python 3.9 words some syntax errors differently than 3.10+.
+
+    Hichem's hints match the newer wording ("expected ':'", "was never closed",
+    "unterminated string literal"), so older messages are mapped onto it.
+    """
+    msg = msg or ""
+    lines = code.splitlines()
+    text = lines[lineno - 1].strip() if lineno and 0 < lineno <= len(lines) else ""
+    if msg == "invalid syntax" and text.startswith(BLOCK_KEYWORDS) and not text.endswith(":"):
+        return "expected ':'"
+    if msg.startswith("EOL while scanning string literal"):
+        return "unterminated string literal"
+    if msg.startswith("unexpected EOF while parsing"):
+        return "'(' was never closed"
+    return msg
+
 def analyze_code(code):  # Definiert unsere Funktion mit dem Parameter code
 
     result = {  # Erstellt ein Dictionary für die Analyseergebnisse
@@ -28,7 +49,7 @@ def analyze_code(code):  # Definiert unsere Funktion mit dem Parameter code
 
         result["syntax_error"] = {   # Speichert die Details des Syntaxfehlers
             "type": type(error).__name__,  # Erkennt SyntaxError, IndentationError oder TabError
-            "message": error.msg,
+            "message": _normalise_message(error.msg, code, error.lineno),
             "line": error.lineno,
             "column": error.offset
         }

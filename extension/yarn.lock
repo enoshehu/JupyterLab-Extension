@@ -630,7 +630,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/application@npm:^4.6.0, @jupyterlab/application@npm:^4.6.6":
+"@jupyterlab/application@npm:^4.4.0, @jupyterlab/application@npm:^4.6.6":
   version: 4.6.6
   resolution: "@jupyterlab/application@npm:4.6.6"
   dependencies:
@@ -658,7 +658,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/apputils@npm:^4.6.0, @jupyterlab/apputils@npm:^4.7.6":
+"@jupyterlab/apputils@npm:^4.4.0, @jupyterlab/apputils@npm:^4.7.6":
   version: 4.7.6
   resolution: "@jupyterlab/apputils@npm:4.7.6"
   dependencies:
@@ -701,7 +701,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/cells@npm:^4.6.0, @jupyterlab/cells@npm:^4.6.6":
+"@jupyterlab/cells@npm:^4.4.0, @jupyterlab/cells@npm:^4.6.6":
   version: 4.6.6
   resolution: "@jupyterlab/cells@npm:4.6.6"
   dependencies:
@@ -963,7 +963,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/mermaid@npm:^4.6.0, @jupyterlab/mermaid@npm:^4.6.6":
+"@jupyterlab/mermaid@npm:^4.4.0, @jupyterlab/mermaid@npm:^4.6.6":
   version: 4.6.6
   resolution: "@jupyterlab/mermaid@npm:4.6.6"
   dependencies:
@@ -987,7 +987,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/notebook@npm:^4.6.0":
+"@jupyterlab/notebook@npm:^4.4.0":
   version: 4.6.6
   resolution: "@jupyterlab/notebook@npm:4.6.6"
   dependencies:
@@ -1092,7 +1092,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/services@npm:^7.6.0, @jupyterlab/services@npm:^7.6.6":
+"@jupyterlab/services@npm:^7.4.0, @jupyterlab/services@npm:^7.6.6":
   version: 7.6.6
   resolution: "@jupyterlab/services@npm:7.6.6"
   dependencies:
@@ -1195,7 +1195,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/ui-components@npm:^4.6.0, @jupyterlab/ui-components@npm:^4.6.6":
+"@jupyterlab/ui-components@npm:^4.4.0, @jupyterlab/ui-components@npm:^4.6.6":
   version: 4.6.6
   resolution: "@jupyterlab/ui-components@npm:4.6.6"
   dependencies:
@@ -4377,13 +4377,13 @@ __metadata:
     "@eslint/js": ^9.0.0
     "@jupyter/builder": ^1.2.0
     "@jupyter/eslint-plugin": ^1.4.0
-    "@jupyterlab/application": ^4.6.0
-    "@jupyterlab/apputils": ^4.6.0
-    "@jupyterlab/cells": ^4.6.0
-    "@jupyterlab/mermaid": ^4.6.0
-    "@jupyterlab/notebook": ^4.6.0
-    "@jupyterlab/services": ^7.6.0
-    "@jupyterlab/ui-components": ^4.6.0
+    "@jupyterlab/application": ^4.4.0
+    "@jupyterlab/apputils": ^4.4.0
+    "@jupyterlab/cells": ^4.4.0
+    "@jupyterlab/mermaid": ^4.4.0
+    "@jupyterlab/notebook": ^4.4.0
+    "@jupyterlab/services": ^7.4.0
+    "@jupyterlab/ui-components": ^4.4.0
     "@lumino/widgets": ^2.0.0
     "@types/json-schema": ^7.0.11
     "@types/react": ^18.0.26
